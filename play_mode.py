@@ -2,6 +2,7 @@ from pico2d import *
 
 from boy import Boy
 from grass import Grass
+from bird import Bird
 import game_world
 
 import game_framework
@@ -32,8 +33,12 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
+    birds = [Bird() for i in range(10)]
+    game_world.add_objects(birds, 1)
+
 def update():
     game_world.update()
+    delay(0.1)
 
 
 def draw():
