@@ -1,6 +1,10 @@
 from pico2d import *
 import random
-# 새 크기 : 35, 속도 : 97km/h, 날개짓 : 6/s
+# 새 크기 : 90, 속도 : 90km/h, 날개짓 : 5/s
+# 새의 픽셀 크기 : 146 , 픽셀당 3cm, 새 크기 = 146*3cm = 438cm = 4.38m
+BIRD_SIZE = (90 / 438)
+
+
 class Bird:
     image = None
     def __init__(self):
@@ -19,6 +23,6 @@ class Bird:
 
     def draw(self):
         if self.dir == 1:
-            self.image.clip_draw(*self.action[self.frame], self.x, self.y)
+            self.image.clip_draw(*self.action[self.frame], self.x, self.y, self.action[self.frame][2] * BIRD_SIZE, self.action[self.frame][3] * BIRD_SIZE)
         else:
-            self.image.clip_composite_draw(*self.action[self.frame], 0, 'h', self.x, self.y)
+            self.image.clip_composite_draw(*self.action[self.frame], 0, 'h', self.x, self.y, self.action[self.frame][2] * BIRD_SIZE, self.action[self.frame][3] * BIRD_SIZE)
