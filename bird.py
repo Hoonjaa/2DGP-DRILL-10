@@ -1,8 +1,15 @@
 from pico2d import *
+import game_framework
 import random
 # 새 크기 : 90, 속도 : 90km/h, 날개짓 : 5/s
 # 새의 픽셀 크기 : 146 , 픽셀당 3cm, 새 크기 = 146*3cm = 438cm = 4.38m
 BIRD_SIZE = (90 / 438)
+# 새의 속도
+PIXEL_PER_METER = (1.0 / 0.03) # 10 pixel 30 cm
+RUN_SPEED_KMPH = 90.0 # Km / Hour
+RUN_SPEED_MPM = (RUN_SPEED_KMPH * 1000.0 / 60.0)
+RUN_SPEED_MPS = (RUN_SPEED_MPM / 60.0)
+RUN_SPEED_PPS = (RUN_SPEED_MPS * PIXEL_PER_METER)
 
 
 class Bird:
@@ -20,6 +27,11 @@ class Bird:
 
     def update(self):
         self.frame = (self.frame + 1) % 14
+        self.x += self.dir * RUN_SPEED_PPS * game_framework.frame_time
+        if self.x < 100:
+            self.dir = 1
+        elif self.x > 1500:
+            self.dir = -1
 
     def draw(self):
         if self.dir == 1:
